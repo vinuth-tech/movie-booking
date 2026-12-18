@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CineBook is a responsive movie ticket booking demo." />
+  <title>CineBook — Movie Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="CineBook home"><span class="brand-mark">C</span>cine<span>book</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#movies">Movies</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="location-pill" id="locationBtn" type="button"><span>⌖</span> Pune <span class="chevron">⌄</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR CINEMA, YOUR WAY</p>
+        <h1>Big stories.<br><span>Big screen.</span></h1>
+        <p class="hero-copy">Find your next favourite movie and make it a night to remember.</p>
+        <a class="primary-btn hero-btn" href="#movies">Explore movies <span>↗</span></a>
+        <div class="hero-meta"><span>★ 4.9/5</span><span class="meta-divider"></span><span>Loved by movie fans</span></div>
+      </div>
+      <div class="hero-art" aria-label="Featured movie artwork">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-poster">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=85" alt="Cinema audience watching a movie">
+          <div class="poster-shade"></div>
+          <div class="hero-poster-text"><span>TONIGHT'S PICK</span><strong>THE<br>MAGIC OF<br>CINEMA</strong><small>ONE SCREEN. INFINITE WORLDS.</small></div>
+        </div>
+        <div class="floating-note"><span class="note-icon">▶</span><span><b>Good films</b><small>Better memories</small></span></div>
+        <div class="floating-star">✦</div>
+      </div>
+    </section>
+
+    <section class="movies-section section-wrap" id="movies">
+      <div class="section-heading">
+        <div><p class="eyebrow">NOW SHOWING</p><h2>Find your <span>next movie.</span></h2></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search movies..." aria-label="Search movies"></label>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="filter-chip selected" data-filter="All">All movies</button>
+        <button class="filter-chip" data-filter="Action">Action</button>
+        <button class="filter-chip" data-filter="Drama">Drama</button>
+        <button class="filter-chip" data-filter="Sci-Fi">Sci-Fi</button>
+        <button class="filter-chip" data-filter="Comedy">Comedy</button>
+      </div>
+      <div class="movie-grid" id="movieGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-wrap">
+        <p class="eyebrow">SIMPLE AS 1, 2, 3</p><h2>Your movie night,<br><span>sorted in seconds.</span></h2>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon">▣</div><h3>Pick a movie</h3><p>Browse the latest titles and choose the story you want to experience.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon">▦</div><h3>Choose your seats</h3><p>Find your perfect spot with our easy interactive seat map.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon">✦</div><h3>Get your ticket</h3><p>Confirm your demo booking and get your digital ticket instantly.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-strip section-wrap" id="about">
+      <div><p class="eyebrow">MADE FOR MOVIE LOVERS</p><h2>Less planning.<br><span>More popcorn.</span></h2></div>
+      <p>CineBook is a front-end learning project that demonstrates a movie ticket booking experience. Explore movies, select seats and create a sample ticket — no real booking or payment takes place.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#"><span class="brand-mark">C</span>cine<span>book</span></a><p>© 2026 CineBook Demo. Made for learning.</p><span class="demo-label">DEMO PROJECT · NO REAL PAYMENTS</span></footer>
+
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <section class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close booking window">×</button>
+      <div id="bookingContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
